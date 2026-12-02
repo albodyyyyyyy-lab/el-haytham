@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أكاديمية الهيثم للفنون القتالية</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#0a0a0a;color:#fff;text-align:center;padding-bottom:30px}
+header{padding:20px 15px}
+header img{width:100%;max-width:380px;border-radius:20px}
+h1{color:#d4af37;font-size:28px;margin:12px 0 5px;line-height:1.4}
+.sub{color:#ccc;font-size:15px;line-height:1.7}
+.btn{display:block;background:#25D366;color:#fff;text-decoration:none;padding:16px;margin:20px;font-size:20px;font-weight:bold;border-radius:50px}
+.card{border:1px solid #d4af37;border-radius:15px;margin:12px 20px;padding:18px;text-align:right;background:#111;cursor:pointer}
+.card b{color:#d4af37;font-size:21px}
+.card p{color:#ddd;margin-top:6px;line-height:1.8}
+.branch{background:#1a1a1a;border-radius:15px;margin:12px 20px;padding:18px;text-align:right;border-right:4px solid #d4af37;line-height:2;cursor:pointer}
+.branch b{color:#fff;font-size:20px}
+.branch span{color:#d4af37;font-size:14px}
+.page{display:none}
+.page.active{display:block}
+.back{background:#333;color:#fff;border:none;padding:12px 25px;border-radius:50px;font-size:16px;margin:10px;cursor:pointer}
+.schedule{background:#1a1a1a;border:1px solid #d4af37;border-radius:15px;margin:12px 20px;padding:18px;text-align:right;line-height:2.1}
+.schedule b{color:#d4af37;font-size:20px}
+footer{padding:20px;color:#888;font-size:13px}
+</style>
+</head>
+<body>
+<div id="home" class="page active">
+<header>
+<img src="logo.jpg" alt="" onerror="this.style.display='none'">
+<h1>أكاديمية الهيثم للفنون القتالية</h1>
+<p class="sub">كاراتيه • كونغ فو وساندا • كيك بوكس • جيم • زومبا</p>
+<p class="sub">كابتن مرام باهي</p>
+</header>
+<a class="btn" href="https://wa.me/201212945071?text=اهلا%20عايز%20احجز%20في%20أكاديمية%20الهيثم">احجز على واتساب 📲 01212945071</a>
+<h2 style="color:#d4af37;margin:15px 0 10px">📍 اختار الفرع عشان تشوف مواعيده</h2>
+<div class="branch" onclick="openBranch('shabanat')"><b>📍 فرع الشبانات</b><br><span>دوس هنا عشان تشوف المواعيد 👈</span></div>
+<div class="branch" onclick="openBranch('baniamer')"><b>📍 فرع بني عامر</b><br><span>دوس هنا عشان تشوف المواعيد 👈</span></div>
+<div class="branch" onclick="openBranch('muslimia')"><b>📍 فرع المسلمية</b><br><span>دوس هنا عشان تشوف المواعيد 👈</span></div>
+<div class="branch" onclick="openBranch('mansoura')"><b>📍 فرع أمام موقف المنصورة</b><br><span>دوس هنا عشان تشوف المواعيد 👈</span></div>
+<h2 style="color:#d4af37;margin:25px 0 10px">🥋 اختار اللعبة</h2>
+<div class="card" onclick="openSport('karate')"><b>🥋 كاراتيه</b><p>دوس عشان تعرف التفاصيل والمواعيد</p></div>
+<div class="card" onclick="openSport('kungfu')"><b>🥊 كونغ فو وساندا</b><p>دوس عشان تعرف التفاصيل والمواعيد</p></div>
+<div class="card" onclick="openSport('kick')"><b>🥊 كيك بوكس</b><p>دوس عشان تعرف التفاصيل والمواعيد</p></div>
+<div class="card" onclick="openSport('gym')"><b>🏋️ جيم</b><p>دوس عشان تعرف التفاصيل والمواعيد</p></div>
+<div class="card" onclick="openSport('zumba')"><b>💃 زومبا</b><p>دوس عشان تعرف التفاصيل والمواعيد</p></div>
+<footer>أكاديمية الهيثم - الزقازيق - 01212945071</footer>
+</div>
+<div id="branch-shabanat" class="page">
+<button class="back" onclick="goHome()">⬅ رجوع</button>
+<h1>فرع الشبانات</h1>
+<div class="schedule"><b>🥋 كاراتيه</b><br>حد وتلات وخميس - 6:30 المغرب</div>
+<div class="schedule"><b>🥊 كيك بوكس وكونغ فو أطفال</b><br>سبت واتنين واربع - 5:30</div>
+<div class="schedule"><b>🥊 كيك بوكس وكونغ فو كبار</b><br>سبت واتنين واربع - 7:00 المغرب</div>
+<a class="btn" href="https://wa.me/201212945071?text=عايز%20احجز%20في%20فرع%20الشبانات">احجز في الشبانات 🔥</a>
+</div>
+<div id="branch-baniamer" class="page">
+<button class="back" onclick="goHome()">⬅ رجوع</button>
+<h1>فرع بني عامر</h1>
+<div class="schedule"><b>🏋️ الجيم</b><br>مفتوح طول اليوم</div>
+<div class="schedule"><b>باقي الألعاب</b><br>للمواعيد كلم واتساب</div>
+<a class="btn" href="https://wa.me/201212945071?text=عايز%20احجز%20في%20فرع%20بني%20عامر">احجز في بني عامر 🔥</a>
+</div>
+<div id="branch-muslimia" class="page">
+<button class="back" onclick="goHome()">⬅ رجوع</button>
+<h1>فرع المسلمية</h1>
+<div class="schedule"><b>المواعيد</b><br>للمواعيد كلم واتساب وهنرد عليك على طول</div>
+<a class="btn" href="https://wa.me/201212945071?text=عايز%20اعرف%20مواعيد%20فرع%20المسلمية">اسأل على مواعيد المسلمية</a>
+</div>
+<div id="branch-mansoura" class="page">
+<button class="back" onclick="goHome()">⬅ رجوع</button>
+<h1>فرع أمام موقف المنصورة</h1>
+<div class="schedule"><b>المواعيد</b><br>للمواعيد كلم واتساب وهنرد عليك على طول</div>
+<a class="btn" href="https://wa.me/201212945071?text=عايز%20اعرف%20مواعيد%20فرع%20موقف%20المنصورة">اسأل على مواعيد موقف المنصورة</a>
+</div>
+<div id="sport-karate" class="page">
+<button class="back" onclick="goHome()">⬅ رجوع</button>
+<h1>🥋 كاراتيه</h1>
+<div class="schedule">تأسيس وبطولات، انضباط وقوة وثقة بالنفس<br><br><b>مواعيد الشبانات:</b><br>حد وتلات وخميس - 6:30 المغرب</div>
+<a class="btn" href="https://wa.me/201212945071?text=عايز%20احجز%20كاراتيه">احجز كاراتيه</a>
+</div>
+<div id="sport-kungfu" class="page">
+<button class="back" onclick="goHome()">⬅ رجوع</button>
+<h1>🥊 كونغ فو وساندا</h1>
+<div class="schedule">مهارات قتالية حقيقية ولياقة عالية<br><br><b>مواعيد الشبانات:</b><br>أطفال: سبت واتنين واربع - 5:30<br>كبار: سبت واتنين واربع - 7:00 المغرب</div>
+<a class="btn" href="https://wa.me/201212945071?text=عايز%20احجز%20كونغ%20فو">احجز كونغ فو</a>
+</div>
+<div id="sport-kick" class="page">
+<button class="back" onclick="goHome()">⬅ رجوع</button>
+<h1>🥊 كيك بوكس</h1>
+<div class="schedule">قوة وسرعة ودفاع عن النفس<br><br><b>مواعيد الشبانات:</b><br>أطفال: سبت واتنين واربع - 5:30<br>كبار: سبت واتنين واربع - 7:00 المغرب</div>
+<a class="btn" href="https://wa.me/201212945071?text=عايز%20احجز%20كيك%20بوكس">احجز كيك بوكس</a>
+</div>
+<div id="sport-gym" class="page">
+<button class="back" onclick="goHome()">⬅ رجوع</button>
+<h1>🏋️ جيم</h1>
+<div class="schedule">جيم متكامل<br><br><b>فرع بني عامر:</b><br>مفتوح طول اليوم</div>
+<a class="btn" href="https://wa.me/201212945071?text=عايز%20احجز%20جيم">احجز جيم</a>
+</div>
+<div id="sport-zumba" class="page">
+<button class="back" onclick="goHome()">⬅ رجوع</button>
+<h1>💃 زومبا</h1>
+<div class="schedule">طاقة وحماس ولياقة بأسلوب ممتع<br><br><b>للمواعيد:</b><br>كلم واتساب</div>
+<a class="btn" href="https://wa.me/201212945071?text=عايز%20احجز%20زومبا">احجز زومبا</a>
+</div>
+<script>
+function hideAll(){var pages=document.querySelectorAll('.page');for(var i=0;i<pages.length;i++){pages[i].classList.remove('active')}window.scrollTo(0,0)}
+function goHome(){hideAll();document.getElementById('home').classList.add('active')}
+function openBranch(name){hideAll();document.getElementById('branch-'+name).classList.add('active')}
+function openSport(name){hideAll();document.getElementById('sport-'+name).classList.add('active')}
+</script>
+</body>
+</html>
