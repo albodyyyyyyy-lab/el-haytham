@@ -7,15 +7,14 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
 body{background:#050505;color:#fff;text-align:center;overflow-x:hidden}
-header{padding:35px 15px 30px;background:radial-gradient(circle at 50% 0%,#2a2100 0%,#000 70%);position:relative}
-header::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#d4af37,transparent)}
-.logo{width:340px;max-width:88%;border-radius:25px;box-shadow:0 0 50px #d4af3799,0 20px 40px #000;border:2px solid #d4af37}
+header{padding:35px 15px 30px;background:radial-gradient(circle at 50% 0%,#2a2100 0%,#000 70%)}
+.logo{width:340px;max-width:88%;border-radius:25px;box-shadow:0 0 50px #d4af3799;border:2px solid #d4af37}
 .badge{display:inline-block;background:#d4af37;color:#000;font-weight:900;padding:7px 16px;border-radius:50px;font-size:13px;margin-top:18px}
-h1{font-size:46px;margin:12px 0 5px;line-height:1.1}
+h1{font-size:46px;margin:12px 0 5px}
 h1 span{color:#f5c542}
-.subtitle{color:#ccc;font-size:16px;line-height:1.7;max-width:500px;margin:0 auto}
-.btn{display:inline-block;background:#25D366;color:#fff;padding:16px 30px;border-radius:50px;font-size:18px;font-weight:900;text-decoration:none;margin:8px;box-shadow:0 8px 25px #25d36655;cursor:pointer;border:none}
-.btn-gold{background:linear-gradient(45deg,#b8962e,#f5c542,#b8962e);color:#000;box-shadow:0 8px 25px #d4af3766}
+.subtitle{color:#ccc;font-size:16px;max-width:500px;margin:0 auto;line-height:1.7}
+.btn{display:inline-block;background:#25D366;color:#fff;padding:16px 30px;border-radius:50px;font-size:18px;font-weight:900;text-decoration:none;margin:8px;cursor:pointer;border:none}
+.btn-gold{background:linear-gradient(45deg,#b8962e,#f5c542,#b8962e);color:#000}
 .btn-outline{background:transparent;border:2px solid #d4af37;color:#f5c542}
 section{padding:32px 16px}
 .section-title{color:#f5c542;font-size:26px;margin-bottom:6px}
@@ -25,21 +24,20 @@ section{padding:32px 16px}
 .stat b{font-size:22px;color:#f5c542;display:block}
 .stat span{font-size:12px;color:#aaa}
 .cards{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px}
-.card{background:linear-gradient(180deg,#151515,#0a0a0a);border:1px solid #2a2a2a;border-radius:20px;padding:20px;width:160px}
+.card{background:#151515;border:1px solid #2a2a2a;border-radius:20px;padding:20px;width:160px}
 .card span{font-size:36px}
-.card h3{color:#f5c542;margin:10px 0 4px;font-size:18px}
+.card h3{color:#f5c542;margin:10px 0 4px}
 .card p{font-size:13px;color:#bbb;line-height:1.6}
-.why{background:linear-gradient(180deg,#0d0a00,#050505);border-top:1px solid #222;border-bottom:1px solid #222}
+.why{background:#0d0a00;border-top:1px solid #222;border-bottom:1px solid #222}
 .why-box{max-width:520px;margin:0 auto;text-align:right;line-height:2.1;font-size:16px;color:#ddd}
 .why-box b{color:#f5c542}
-.why-box .check{color:#25D366;font-weight:900}
-.quote{background:#111;border:1px solid #d4af37aa;border-radius:20px;max-width:480px;margin:18px auto;padding:20px;line-height:1.9;font-size:17px;color:#eee}
+.check{color:#25D366;font-weight:900}
+.quote{background:#111;border:1px solid #d4af37aa;border-radius:20px;max-width:480px;margin:18px auto;padding:20px;line-height:1.9}
 .quote b{color:#f5c542}
 .branch{background:#111;margin:10px auto;max-width:480px;padding:16px;border-radius:16px;border-right:4px solid #d4af37;text-align:right;cursor:pointer}
 .branch-head{display:flex;justify-content:space-between;align-items:center}
 .branch-head b{font-size:18px}
-.branch-head small{color:#f5c542;font-weight:bold}
-.branch-head .arrow{color:#f5c542;font-size:20px}
+.arrow{color:#f5c542;font-size:20px}
 .branch.open .arrow{transform:rotate(180deg)}
 .branch-detail{display:none;margin-top:14px;border-top:1px dashed #333;padding-top:14px;line-height:2.1;font-size:15px;color:#ddd;text-align:right}
 .branch.open .branch-detail{display:block}
@@ -50,7 +48,7 @@ section{padding:32px 16px}
 .time-box b{color:#f5c542;font-size:18px}
 .time-box span{color:#25D366;font-weight:900}
 footer{padding:24px;background:#000;color:#888;font-size:13px;line-height:2;border-top:1px solid #222}
-.sticky{position:fixed;bottom:12px;left:12px;right:12px;z-index:99;display:flex;gap:10px}
+.sticky{position:fixed;bottom:12px;left:12px;right:12px;display:flex;gap:10px}
 .sticky a{flex:1;padding:14px;border-radius:50px;font-weight:900;text-decoration:none;font-size:16px;text-align:center}
 .sticky .wa{background:#25D366;color:#fff}
 .sticky .call{background:#f5c542;color:#000}
@@ -59,7 +57,7 @@ body{padding-bottom:70px}
 </head>
 <body>
 <header>
-<img src="https://i.postimg.cc/CxVLH03t/IMG-20261128-WA0050.jpg" class="logo" alt="أكاديمية الهيثم">
+<img src="https://i.postimg.cc/CxVLH03t/IMG-20261128-WA0050.jpg" class="logo">
 <div class="badge">⭐ رقم 1 في الشرقية ⭐</div>
 <h1>أكاديمية <span>الهيثم</span></h1>
 <p class="subtitle">مش مجرد تمرين.. هنا بنصنع بطل، بنبني شخصية، وبنغير حياة ابنك</p>
@@ -69,15 +67,12 @@ body{padding-bottom:70px}
 <div class="stat"><b>5</b><span>ألعاب مختلفة</span></div>
 </div>
 <br>
-<a class="btn" href="https://wa.me/201277769864?text=عايز%20احجز%20في%20أكاديمية%20الهيثم">احجز على واتساب 📲</a>
+<a class="btn" href="https://wa.me/201277769864?text=عايز%20احجز">احجز على واتساب 📲</a>
 <br>
 <a class="btn btn-gold" href="tel:01277769864">اتصل: 01277769864</a>
 <a class="btn btn-outline" href="tel:01120967003">01120967003</a>
-</header>
-
-<section>
+</header><section>
 <h2 class="section-title">🥋 اختار لعبتك، وسيب الباقي علينا</h2>
-<p class="section-sub">من أول حصة ابنك هيحس بالفرق</p>
 <div class="cards">
 <div class="card"><span>🥋</span><h3>كاراتيه</h3><p>انضباط وثقة وبطولات رسمية من سن 4 سنين</p></div>
 <div class="card"><span>🥊</span><h3>كونغ فو</h3><p>قوة ومرونة ودفاع عن النفس باحتراف</p></div>
@@ -89,15 +84,14 @@ body{padding-bottom:70px}
 
 <section class="why">
 <h2 class="section-title">ليه أكاديمية الهيثم مختلفة؟</h2>
-<p class="section-sub">في أكاديميات كتير.. بس في أكاديمية واحدة بتعمل كده</p>
 <div class="why-box">
-<span class="check">✔</span> <b>مش بنعلم لعبة، بنبني بطل:</b> ابنك مش بييجي يلعب ويمشي، بييجي يتعلم ثقة وانضباط وشجاعة هتفضل معاه طول حياته.<br><br>
-<span class="check">✔</span> <b>مدربين بيعتبروا ولادك ولادهم:</b> بنتابع كل طفل لوحده، عارفين مستواه ونقط ضعفه، وبنوصله للبطولة خطوة بخطوة.<br><br>
-<span class="check">✔</span> <b>مكان آمن 100%:</b> بناتك وأولادك في أمان، قاعات مجهزة، ومواعيد منفصلة للبنات والولاد الكبار.<br><br>
-<span class="check">✔</span> <b>5 فروع جنب بيتك:</b> مش هتلف كتير، هتلاقينا في الشبانات والمسلمية وبني عامر والإبراهيمية وموقف المنصورة.<br><br>
-<span class="check">✔</span> <b>سعر على قد الإيد:</b> بطولة وشهرة ومستقبل ابنك، بسعر أي حد يقدر عليه.
+<span class="check">✔</span> <b>مش بنعلم لعبة، بنبني بطل:</b> ابنك مش بييجي يلعب ويمشي، بييجي يتعلم ثقة وانضباط وشجاعة.<br><br>
+<span class="check">✔</span> <b>مدربين بيعتبروا ولادك ولادهم:</b> بنتابع كل طفل لوحده، وبنوصله للبطولة خطوة بخطوة.<br><br>
+<span class="check">✔</span> <b>مكان آمن 100%:</b> قاعات مجهزة، ومواعيد منفصلة للبنات والولاد الكبار.<br><br>
+<span class="check">✔</span> <b>5 فروع جنب بيتك:</b> الشبانات والمسلمية وبني عامر والإبراهيمية وموقف المنصورة.<br><br>
+<span class="check">✔</span> <b>سعر على قد الإيد:</b> بطولة ومستقبل ابنك، بسعر أي حد يقدر عليه.
 </div>
-<div class="quote">“ اللي بيدخل الهيثم مرة، <b>عمره ما بيطلع منه.</b> <br>عشان هنا مش تمرين.. هنا عيلة تانية. ”<br><small style="color:#aaa">- عيلة أكاديمية الهيثم</small></div>
+<div class="quote">“ اللي بيدخل الهيثم مرة، <b>عمره ما بيطلع منه.</b> <br>عشان هنا مش تمرين.. هنا عيلة تانية. ”</div>
 <a class="btn btn-gold" href="https://wa.me/201277769864?text=عايز%20اجرب%20اول%20حصة">جرب أول حصة مجاناً 🔥</a>
 </section>
 
@@ -106,41 +100,34 @@ body{padding-bottom:70px}
 <p class="section-sub">كل فرع ليه ألعاب ومواعيد مختلفة، دوس عشان تشوف فرعك</p>
 
 <div class="branch" onclick="this.classList.toggle('open')">
-<div class="branch-head"><b>📍 الشبانات - الفرع الرئيسي</b><span class="arrow">▼</span></div>
+<div class="branch-head"><b>📍 الشبانات - الرئيسي</b><span class="arrow">▼</span></div>
 <div class="branch-detail">
-<b>🥊 كونغ فو وكيك بوكس</b><br>
-سبت واتنين واربع<br>
+<b>🥊 كونغ فو وكيك بوكس</b><br>سبت واتنين واربع<br>
 🔹 من 3 لـ 13 سنة ولاد + بنات جميع الأعمار: <span>6 مساءً</span><br>
 🔹 من 14 سنة فيما فوق - ولاد بس: <span>7 مساءً</span><br><br>
-<b>💃 زومبا</b><br>
-سبت واتنين واربع: <span>5 مساءً</span>
+<b>💃 زومبا</b><br>سبت واتنين واربع: <span>5 مساءً</span>
 </div>
 </div>
 
 <div class="branch" onclick="this.classList.toggle('open')">
 <div class="branch-head"><b>📍 المسلمية</b><span class="arrow">▼</span></div>
 <div class="branch-detail">
-<b>🏋️ جيم</b><br>
-كل يوم من <span>2 لـ 4 عصراً</span> ماعدا الجمعة ❌<br><br>
-<b>🥊 كونغ فو وكيك بوكس</b><br>
-حد وتلات وخميس: <span>1 ظهراً</span>
+<b>🏋️ جيم</b><br>كل يوم من <span>2 لـ 4 عصراً</span> ماعدا الجمعة ❌<br><br>
+<b>🥊 كونغ فو وكيك بوكس</b><br>حد وتلات وخميس: <span>1 ظهراً</span>
 </div>
 </div>
 
 <div class="branch" onclick="this.classList.toggle('open')">
 <div class="branch-head"><b>📍 بني عامر</b><span class="arrow">▼</span></div>
 <div class="branch-detail">
-<b>🥊 كونغ فو وكيك بوكس</b><br>
-حد وتلات وخميس<br>
-مجموعة <span>5</span> - مجموعة <span>6</span>
+<b>🥊 كونغ فو وكيك بوكس</b><br>حد وتلات وخميس<br>مجموعة <span>5</span> - مجموعة <span>6</span>
 </div>
 </div>
 
 <div class="branch" onclick="this.classList.toggle('open')">
 <div class="branch-head"><b>📍 الإبراهيمية</b><span class="arrow">▼</span></div>
 <div class="branch-detail">
-<b>🥋 كاراتيه وكونغ فو</b><br>
-تواصل معانا على واتساب لمعرفة مواعيد فرع الإبراهيمية بالظبط<br>
+<b>🥋 كاراتيه وكونغ فو</b><br>اعرف ميعادك من واتساب<br>
 <a href="https://wa.me/201277769864" style="color:#25D366;font-weight:900">اعرف ميعادك من هنا 📲</a>
 </div>
 </div>
@@ -148,8 +135,7 @@ body{padding-bottom:70px}
 <div class="branch" onclick="this.classList.toggle('open')">
 <div class="branch-head"><b>📍 موقف المنصورة</b><span class="arrow">▼</span></div>
 <div class="branch-detail">
-<b>🥋 كاراتيه وكونغ فو</b><br>
-تواصل معانا على واتساب لمعرفة مواعيد فرع موقف المنصورة بالظبط<br>
+<b>🥋 كاراتيه وكونغ فو</b><br>اعرف ميعادك من واتساب<br>
 <a href="https://wa.me/201277769864" style="color:#25D366;font-weight:900">اعرف ميعادك من هنا 📲</a>
 </div>
 </div>
@@ -157,29 +143,28 @@ body{padding-bottom:70px}
 
 <section style="background:#0a0a0a">
 <h2 class="section-title">🗓️ مواعيد التمرين</h2>
-<p class="section-sub">مش عايز تقلب كتير؟ دوس هنا وهتلاقي كل المواعيد مرة واحدة</p>
+<p class="section-sub">دوس هنا وهتلاقي كل المواعيد مرة واحدة</p>
 <button class="btn btn-gold" onclick="document.getElementById('allTimes').style.display = document.getElementById('allTimes').style.display==='block' ? 'none' : 'block'; this.innerText = document.getElementById('allTimes').style.display==='block' ? 'اخفي المواعيد ▲' : 'اعرض كل المواعيد ▼'">اعرض كل المواعيد ▼</button>
 <div id="allTimes" class="hidden-box">
 <div class="time-box"><b>🏋️ جيم المسلمية</b><br>كل يوم من <span>2 لـ 4 عصراً</span><br>ماعدا الجمعة ❌</div>
-<div class="time-box"><b>🥊 كونغ فو وكيك بوكس - المسلمية</b><br>حد وتلات وخميس<br>الساعة <span>1 ظهراً</span></div>
-<div class="time-box"><b>🥊 كونغ فو وكيك بوكس - بني عامر</b><br>حد وتلات وخميس<br>مجموعة الساعة <span>5</span><br>مجموعة الساعة <span>6</span></div>
-<div class="time-box"><b>🥊 كونغ فو وكيك بوكس - الشبانات</b><br>سبت واتنين واربع<br><br>🔹 من 3 سنين لحد 13 سنة ولاد + بنات جميع الأعمار<br>الساعة <span>6 مساءً</span><br><br>🔹 من 14 سنة فيما فوق - ولاد بس<br>الساعة <span>7 مساءً</span></div>
-<div class="time-box"><b>💃 زومبا - الشبانات</b><br>سبت واتنين واربع<br>الساعة <span>5 مساءً</span></div>
+<div class="time-box"><b>🥊 كونغ فو - المسلمية</b><br>حد وتلات وخميس - <span>1 ظهراً</span></div>
+<div class="time-box"><b>🥊 كونغ فو - بني عامر</b><br>حد وتلات وخميس - مجموعة <span>5</span> و <span>6</span></div>
+<div class="time-box"><b>🥊 كونغ فو - الشبانات</b><br>سبت واتنين واربع<br>من 3 لـ 13 سنة: <span>6 مساءً</span><br>من 14 سنة: <span>7 مساءً</span></div>
+<div class="time-box"><b>💃 زومبا - الشبانات</b><br>سبت واتنين واربع - <span>5 مساءً</span></div>
 </div>
 </section>
 
 <section>
 <h2 class="section-title">مستني ايه؟</h2>
-<p style="color:#ccc;line-height:1.9;margin-top:10px">مكان ابنك محجوز.. بس الأماكن بتخلص بسرعة.<br>ابعت دلوقتي واحجز مكانك قبل ما المجموعة تقفل.</p>
+<p style="color:#ccc;line-height:1.9">مكان ابنك محجوز.. بس الأماكن بتخلص بسرعة.</p>
 <br>
 <a class="btn" href="https://wa.me/201277769864?text=عايز%20احجز%20دلوقتي">احجز مكانك دلوقتي 📲</a>
 </section>
 
 <footer>أكاديمية الهيثم - AL-HAITHAM ACADEMY<br>01277769864 - 01120967003<br>صُنع بفخر في الشرقية ❤️</footer>
-
 <div class="sticky">
 <a class="wa" href="https://wa.me/201277769864?text=عايز%20احجز">واتساب 📲</a>
 <a class="call" href="tel:01277769864">اتصل بنا 📞</a>
 </div>
 </body>
-                    </html>
+</html>
