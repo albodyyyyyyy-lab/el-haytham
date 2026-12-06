@@ -14,16 +14,23 @@ h1{font-size:40px;color:#f5c542;margin:15px 0 5px}
 .btn{display:inline-block;background:#25D366;color:#fff;padding:15px 28px;border-radius:50px;font-size:19px;font-weight:bold;text-decoration:none;margin:8px}
 .btn-gold{background:linear-gradient(45deg,#d4af37,#f5c542);color:#000}
 section{padding:28px 15px}
+.tabs{display:flex;justify-content:center;gap:10px;margin:15px 0}
+.tab{padding:12px 22px;border-radius:50px;border:1px solid #d4af37;background:#111;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+.tab.active{background:#f5c542;color:#000}
 .cards{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px}
-.card{background:#111;border:1px solid #d4af37aa;border-radius:18px;padding:18px;width:155px}
+.card{background:#111;border:1px solid #d4af37aa;border-radius:18px;padding:18px;width:155px;cursor:pointer}
+.card.active{border:2px solid #f5c542;background:#222;transform:scale(1.03)}
 .card span{font-size:32px}
 .card h3{color:#f5c542;margin:8px 0 4px}
 .card p{font-size:13px;color:#bbb}
-.branch{background:#111;margin:10px auto;max-width:420px;padding:14px;border-radius:14px;border-right:4px solid #d4af37;text-align:right}
-.time-box{background:#111;margin:12px auto;max-width:460px;padding:18px;border-radius:18px;border:1px solid #d4af37aa;text-align:right;line-height:2}
+.branch-card{background:#111;border:1px solid #d4af37aa;border-radius:18px;padding:16px;width:160px;cursor:pointer;font-weight:bold}
+.branch-card.active{border:2px solid #f5c542;background:#222}
+.time-box{background:#111;margin:12px auto;max-width:460px;padding:18px;border-radius:18px;border:1px solid #d4af37aa;text-align:right;line-height:2;display:none}
+.time-box.show{display:block}
 .time-box b{color:#f5c542;font-size:19px}
 .time-box span{color:#25D366;font-weight:bold}
 .addr{color:#ccc;font-size:14px}
+.hint{color:#bbb;margin-top:10px}
 footer{padding:22px;background:#0a0a0a;color:#aaa;font-size:14px}
 </style>
 </head>
@@ -38,75 +45,97 @@ footer{padding:22px;background:#0a0a0a;color:#aaa;font-size:14px}
 </header>
 
 <section>
-<h2 style="color:#f5c542">🥋 اختار لعبتك</h2>
-<div class="cards">
-<div class="card"><span>🥋</span><h3>كاراتيه</h3><p>من 4 سنين لحد البطولات</p></div>
-<div class="card"><span>🥊</span><h3>كونغ فو</h3><p>لياقة وقوة ودفاع عن النفس</p></div>
-<div class="card"><span>🔥</span><h3>كيك بوكس</h3><p>أقوى تمرين حرق وقوة</p></div>
-<div class="card"><span>💃</span><h3>زومبا</h3><p>رقص ولياقة للبنات والسيدات</p></div>
-<div class="card"><span>🏋️</span><h3>جيم</h3><p>أجهزة حديثة وتخسيس وعضلات</p></div>
-</div>
-</section>
-
-<section style="background:#0a0a0a">
 <h2 style="color:#f5c542">🗓️ مواعيد التمرين</h2>
-<p style="color:#bbb;margin-top:8px">اختار فرعك وشوف ميعادك</p>
-
-<div class="time-box">
-<b>🏋️ جيم المسلمية</b><br>
-كل يوم من <span>2 لـ 4 عصراً</span><br>
-ماعدا الجمعة ❌
+<p class="hint">اختار طريقة البحث 👇</p>
+<div class="tabs">
+<button class="tab active" onclick="showMode('sport',this)">🥋 حسب الرياضة</button>
+<button class="tab" onclick="showMode('branch',this)">📍 حسب الفرع</button>
 </div>
 
-<div class="time-box">
-<b>🥊 كونغ فو وكيك بوكسينج - المسلمية</b><br>
-حد وتلات وخميس<br>
-الساعة <span>1 ظهراً</span>
+<!-- حسب الرياضة -->
+<div id="sport-view">
+<p class="hint">دوس على الرياضة اللي عايزها</p>
+<div class="cards">
+<div class="card" onclick="filterSport('karate',this)"><span>🥋</span><h3>كاراتيه</h3><p>دوس لعرض المواعيد</p></div>
+<div class="card" onclick="filterSport('kungfu',this)"><span>🥊</span><h3>كونغ فو</h3><p>دوس لعرض المواعيد</p></div>
+<div class="card" onclick="filterSport('kick',this)"><span>🔥</span><h3>كيك بوكس</h3><p>دوس لعرض المواعيد</p></div>
+<div class="card" onclick="filterSport('zumba',this)"><span>💃</span><h3>زومبا</h3><p>دوس لعرض المواعيد</p></div>
+<div class="card" onclick="filterSport('gym',this)"><span>🏋️</span><h3>جيم</h3><p>دوس لعرض المواعيد</p></div>
+</div>
 </div>
 
-<div class="time-box">
-<b>🥊 كونغ فو وكيك بوكسينج - بني عامر</b><br>
-حد وتلات وخميس<br>
-مجموعة الساعة <span>5</span><br>
-مجموعة الساعة <span>6</span>
+<!-- حسب الفرع -->
+<div id="branch-view" style="display:none">
+<p class="hint">دوس على الفرع اللي عايزه</p>
+<div class="cards">
+<div class="branch-card" onclick="filterBranch('مسلمية',this)">📍 المسلمية</div>
+<div class="branch-card" onclick="filterBranch('بني عامر',this)">📍 بني عامر</div>
+<div class="branch-card" onclick="filterBranch('شبانات',this)">📍 الشبانات</div>
+<div class="branch-card" onclick="filterBranch('منصورة',this)">📍 موقف المنصورة</div>
+<div class="branch-card" onclick="filterBranch('إبراهيمية',this)">📍 الإبراهيمية</div>
+</div>
 </div>
 
-<div class="time-box">
-<b>🥊 كونغ فو وكيك بوكسينج - الشبانات</b><br>
-سبت واتنين واربع<br><br>
-🔹 مجموعة من 3 سنين لحد 13 سنة ولاد<br>
-معاهم بنات جميع الأعمار<br>
-الساعة <span>6 مساءً</span><br><br>
-🔹 مجموعة من 14 سنة فيما فوق - ولاد بس<br>
-الساعة <span>7 مساءً</span>
-</div>
+<div id="results" style="margin-top:20px">
+<p id="empty-msg" style="color:#bbb">👆 اختار رياضة أو فرع عشان تشوف المواعيد</p>
 
-<div class="time-box">
-<b>🥊 كونغ فو وكيك بوكسينج - موقف المنصورة</b><br>
-حد وتلات وخميس<br>
-الساعة <span>8 مساءً</span><br>
-<span class="addr">📍 العنوان: طريق موقف المنصورة - شارع مكتبة ماهر - أول بوابة يمين</span>
-</div>
+<div class="time-box" data-sport="gym" data-branch="مسلمية"><b>🏋️ جيم - المسلمية</b><br>كل يوم من <span>2 لـ 4 عصراً</span><br>ماعدا الجمعة ❌</div>
 
+<div class="time-box" data-sport="kungfu kick" data-branch="مسلمية"><b>🥊 كونغ فو وكيك بوكس - المسلمية</b><br>حد وتلات وخميس<br>الساعة <span>1 ظهراً</span></div>
+
+<div class="time-box" data-sport="kungfu kick" data-branch="بني عامر"><b>🥊 كونغ فو وكيك بوكس - بني عامر</b><br>حد وتلات وخميس<br>مجموعة الساعة <span>5</span><br>مجموعة الساعة <span>6</span></div>
+
+<div class="time-box" data-sport="kungfu kick" data-branch="شبانات"><b>🥊 كونغ فو وكيك بوكس - الشبانات</b><br>سبت واتنين واربع<br><br>🔹 من 3 سنين لحد 13 سنة ولاد + بنات جميع الأعمار<br>الساعة <span>6 مساءً</span><br><br>🔹 من 14 سنة فيما فوق - ولاد بس<br>الساعة <span>7 مساءً</span></div>
+
+<div class="time-box" data-sport="kungfu kick" data-branch="منصورة"><b>🥊 كونغ فو وكيك بوكس - موقف المنصورة</b><br>حد وتلات وخميس<br>الساعة <span>8 مساءً</span><br><span class="addr">📍 طريق موقف المنصورة - شارع مكتبة ماهر - أول بوابة يمين</span></div>
+
+<div id="no-data" class="time-box" style="text-align:center"><b>لسه المواعيد دي بتتظبط</b><br>ابعت على واتساب وهنرد عليك بالميعاد على طول 👇<br><br><a class="btn" href="https://wa.me/201212945071">اسأل على واتساب</a></div>
+
+</div>
 <a class="btn" href="https://wa.me/201212945071?text=عايز%20احجز%20في%20ميعاد%20معين">احجز ميعادك على واتساب 📲</a>
 </section>
 
-<section>
-<h2 style="color:#f5c542">📍 فروعنا في الشرقية</h2>
-<div class="branch"><b>📍 الشبانات</b> - الفرع الرئيسي</div>
-<div class="branch"><b>📍 الإبراهيمية</b></div>
-<div class="branch"><b>📍 موقف المنصورة</b> - طريق موقف المنصورة، شارع مكتبة ماهر، أول بوابة يمين</div>
-<div class="branch"><b>📍 بني عامر</b></div>
-<div class="branch"><b>📍 المسلمية</b></div>
-</section>
-
-<section>
+<section style="background:#0a0a0a">
 <h2 style="color:#f5c542">ليه أكاديمية الهيثم؟</h2>
 <p style="margin-top:10px;line-height:1.9;color:#ccc">مدربين معتمدين - بطولات رسمية<br>مواعيد صباحية ومسائية - أسعار على قد الإيد<br>مكان آمن للأطفال والبنات</p>
-<br>
-<a class="btn" href="https://wa.me/201212945071?text=عايز%20استفسر%20واحجز%20دلوقتي">استفسر واحجز دلوقتي</a>
 </section>
 
 <footer>أكاديمية الهيثم - AL-HAITHAM ACADEMY<br>01212945071</footer>
+
+<script>
+function showMode(mode,btn){
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById('sport-view').style.display = mode==='sport'?'block':'none';
+document.getElementById('branch-view').style.display = mode==='branch'?'block':'none';
+clearAll();
+}
+function clearAll(){
+document.querySelectorAll('.time-box').forEach(b=>b.classList.remove('show'));
+document.getElementById('empty-msg').style.display='block';
+document.getElementById('no-data').classList.remove('show');
+document.querySelectorAll('.card,.branch-card').forEach(c=>c.classList.remove('active'));
+}
+function filterSport(sport,el){
+clearAll();
+el.classList.add('active');
+document.getElementById('empty-msg').style.display='none';
+let found=false;
+document.querySelectorAll('.time-box[data-sport]').forEach(box=>{
+if(box.dataset.sport.includes(sport)){box.classList.add('show');found=true;}
+});
+if(!found){document.getElementById('no-data').classList.add('show');}
+}
+function filterBranch(branch,el){
+clearAll();
+el.classList.add('active');
+document.getElementById('empty-msg').style.display='none';
+let found=false;
+document.querySelectorAll('.time-box[data-branch]').forEach(box=>{
+if(box.dataset.branch.includes(branch)){box.classList.add('show');found=true;}
+});
+if(!found){document.getElementById('no-data').classList.add('show');}
+}
+</script>
 </body>
 </html>
