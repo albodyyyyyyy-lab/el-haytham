@@ -9,7 +9,14 @@
     {
       "src": "https://i.postimg.cc/CxVLH03t/IMG-20261128-WA0050.jpg",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.postimg.cc/CxVLH03t/IMG-20261128-WA0050.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }
